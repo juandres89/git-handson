@@ -108,3 +108,8 @@ function parseDateStr(str) {
   var parts = str.split('-');
   return new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
 }
+
+function getCompletedDatesForDisplay(habit) {
+  if (!habit || !habit.completedDates || habit.completedDates.length === 0) return [];
+  return habit.completedDates.slice().sort();
+}
