@@ -21,11 +21,14 @@ function renderHabitsList() {
   }
   container.innerHTML = '<ul class="habits-list">' + habits.map(function (h) {
     var completed = isCompletedOn(h, selectedDate);
+    var currentStreak = getCurrentStreak(h);
+    var maxStreak = getMaxStreak(h);
     return '<li class="habit-item' + (completed ? ' is-completed' : '') + '" data-habit-id="' + h.id + '">' +
       '<label class="habit-check-wrap">' +
       '<input type="checkbox" class="habit-check" ' + (completed ? 'checked' : '') + ' data-habit-id="' + h.id + '"> ' +
       '<span class="habit-name">' + escapeHtml(h.name) + '</span>' +
       '</label>' +
+      '<span class="habit-streaks">Racha: ' + currentStreak + ' | Máxima: ' + maxStreak + '</span>' +
       '</li>';
   }).join('') + '</ul>';
 
