@@ -7,7 +7,10 @@
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <div id="app">
+  <div id="app" class="app-container">
+    <header class="app-header">
+      <h1 class="app-title">Habit Tracker</h1>
+    </header>
     <form id="habit-form" class="habit-form">
       <input type="text" id="habit-name" class="habit-input" placeholder="Nombre del hábito" required>
       <button type="submit" class="habit-submit">Añadir hábito</button>
@@ -16,7 +19,9 @@
       <label for="habit-date">Ver / marcar día:</label>
       <input type="date" id="habit-date" class="habit-date">
     </div>
-    <div id="habits-list"></div>
+    <section class="habits-section" aria-label="Lista de hábitos">
+      <div id="habits-list"></div>
+    </section>
   </div>
   <script src="js/storage.js"></script>
   <script src="js/habits.js"></script>
