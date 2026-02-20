@@ -1,12 +1,41 @@
+function getSelectedDateStr() {
+  var input = document.getElementById('habit-date');
+  if (!input || !input.value) {
+    var today = new Date();
+    var y = today.getFullYear();
+    var m = String(today.getMonth() + 1).padStart(2, '0');
+    var d = String(today.getDate()).padStart(2, '0');
+    return y + '-' + m + '-' + d;
+  }
+  return input.value;
+}
+
 function renderHabitsList() {
-  const habits = getHabits();
-  const container = document.getElementById('habits-list');
+  var habits = getHabits();
+  var container = document.getElementById('habits-list');
+  var selectedDate = getSelectedDateStr();
   if (!container) return;
-  container.innerHTML = habits.length === 0
-    ? '<p class="habits-empty">No hay hábitos todavía.</p>'
-    : '<ul class="habits-list">' + habits.map(function (h) {
-        return '<li class="habit-item" data-habit-id="' + h.id + '">' + escapeHtml(h.name) + '</li>';
-      }).join('') + '</ul>';
+  if (habits.length === 0) {
+    container.innerHTML = '<p class="habits-empty">No hay hábitos todavía.</p>';
+    return;
+  }
+  container.innerHTML = '<ul class="habits-list">' + habits.map(function (h) {
+    var completed = isCompletedOn(h, selectedDate);
+    return '<li class="habit-item' + (completed ? ' is-completed' : '') + '" data-habit-id="' + h.id + '">' +
+      '<label class="habit-check-wrap">' +
+      '<input type="checkbox" class="habit-check" ' + (completed ? 'checked' : '') + ' data-habit-id="' + h.id + '"> ' +
+      '<span class="habit-name">' + escapeHtml(h.name) + '</span>' +
+      '</label>' +
+      '</li>';
+  }).join('') + '</ul>';
+
+  container.querySelectorAll('.habit-check').forEach(function (cb) {
+    cb.addEventListener('change', function () {
+      var id = this.getAttribute('data-habit-id');
+      toggleHabitDate(id, getSelectedDateStr());
+      renderHabitsList();
+    });
+  });
 }
 
 function escapeHtml(text) {
@@ -16,7 +45,17 @@ function escapeHtml(text) {
 }
 
 document.addEventListener('DOMContentLoaded', function () {
+  var dateInput = document.getElementById('habit-date');
+  if (dateInput && !dateInput.value) {
+    var t = new Date();
+    dateInput.value = t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0');
+  }
+
   renderHabitsList();
+
+  if (dateInput) {
+    dateInput.addEventListener('change', function () { renderHabitsList(); });
+  }
 
   var form = document.getElementById('habit-form');
   var input = document.getElementById('habit-name');
