@@ -17,4 +17,17 @@ function escapeHtml(text) {
 
 document.addEventListener('DOMContentLoaded', function () {
   renderHabitsList();
+
+  var form = document.getElementById('habit-form');
+  var input = document.getElementById('habit-name');
+  if (form && input) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = input.value;
+      if (addHabit(name)) {
+        renderHabitsList();
+        input.value = '';
+      }
+    });
+  }
 });
