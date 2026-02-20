@@ -26,9 +26,13 @@ function renderHabitsList() {
     return '<li class="habit-item' + (completed ? ' is-completed' : '') + '" data-habit-id="' + h.id + '">' +
       '<label class="habit-check-wrap">' +
       '<input type="checkbox" class="habit-check" ' + (completed ? 'checked' : '') + ' data-habit-id="' + h.id + '"> ' +
-      '<span class="habit-name">' + escapeHtml(h.name) + '</span>' +
+      '<span class="habit-name" data-habit-id="' + h.id + '">' + escapeHtml(h.name) + '</span>' +
       '</label>' +
       '<span class="habit-streaks">Racha: ' + currentStreak + ' | Máxima: ' + maxStreak + '</span>' +
+      '<div class="habit-actions">' +
+      '<button type="button" class="habit-btn habit-btn-edit" data-habit-id="' + h.id + '" title="Editar">Editar</button>' +
+      '<button type="button" class="habit-btn habit-btn-delete" data-habit-id="' + h.id + '" title="Eliminar">Eliminar</button>' +
+      '</div>' +
       '</li>';
   }).join('') + '</ul>';
 
@@ -37,6 +41,26 @@ function renderHabitsList() {
       var id = this.getAttribute('data-habit-id');
       toggleHabitDate(id, getSelectedDateStr());
       renderHabitsList();
+    });
+  });
+
+  container.querySelectorAll('.habit-btn-edit').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var id = this.getAttribute('data-habit-id');
+      var habit = habits.find(function (h) { return h.id === id; });
+      if (!habit) return;
+      var newName = window.prompt('Nuevo nombre del hábito:', habit.name);
+      if (newName != null && updateHabitName(id, newName)) renderHabitsList();
+    });
+  });
+
+  container.querySelectorAll('.habit-btn-delete').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var id = this.getAttribute('data-habit-id');
+      if (window.confirm('¿Eliminar este hábito?')) {
+        deleteHabit(id);
+        renderHabitsList();
+      }
     });
   });
 }

@@ -21,6 +21,23 @@ function addHabit(name) {
   return habit;
 }
 
+function updateHabitName(habitId, newName) {
+  if (!validateHabitName(newName)) return false;
+  const data = getData();
+  const habits = data.habits || [];
+  const habit = habits.find(function (h) { return h.id === habitId; });
+  if (!habit) return false;
+  habit.name = (newName || '').trim();
+  saveData({ habits: habits });
+  return true;
+}
+
+function deleteHabit(habitId) {
+  const data = getData();
+  const habits = (data.habits || []).filter(function (h) { return h.id !== habitId; });
+  saveData({ habits: habits });
+}
+
 function isCompletedOn(habit, dateStr) {
   if (!habit || !habit.completedDates || !dateStr) return false;
   return habit.completedDates.indexOf(dateStr) !== -1;
